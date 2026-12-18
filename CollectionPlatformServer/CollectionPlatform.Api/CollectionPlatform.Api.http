@@ -1,0 +1,6 @@
+@CollectionPlatform.Api_HostAddress = http://localhost:5022
+
+GET {{CollectionPlatform.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
