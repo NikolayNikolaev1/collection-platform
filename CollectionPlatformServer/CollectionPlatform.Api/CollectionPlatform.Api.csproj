@@ -4,10 +4,27 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+	<OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
+	<OpenApiDocumentsDirectory>../../collection-platform-app/openapi</OpenApiDocumentsDirectory>
+	<OpenApiGenerateDocumentsOptions>--file-name openapi</OpenApiGenerateDocumentsOptions>
   </PropertyGroup>
+	
+    <Target Name="GenerateAngularTypes" AfterTargets="GenerateOpenApiDocuments" Condition="'$(Configuration)' == 'Debug'">
+		<Exec Command="npm run generate:api" WorkingDirectory="../../collection-platform-app" />
+	</Target>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server" Version="10.0.16">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Features\" />
+    <Folder Include="Shared\Domain\" />
+    <Folder Include="Shared\Database\" />
   </ItemGroup>
 
 </Project>
