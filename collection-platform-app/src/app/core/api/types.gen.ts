@@ -3,3 +3,219 @@
 export type ClientOptions = {
   baseUrl: `${string}://${string}` | (string & {});
 };
+
+export type AuthTokensResponse = {
+  accessToken: string;
+  accessTokenExpiresAt: string;
+  refreshToken: string;
+  refreshTokenExpiresAt: string;
+};
+
+export type HttpValidationProblemDetails = {
+  type?: null | string;
+  title?: null | string;
+  status?: null | number | string;
+  detail?: null | string;
+  instance?: null | string;
+  errors?: {
+    [key: string]: Array<string>;
+  };
+};
+
+export type PasswordForgotRequest = {
+  email: string;
+};
+
+export type PasswordForgotResult = {
+  message: string;
+};
+
+export type PasswordResetRequest = {
+  email: string;
+  token: string;
+  newPassword: string;
+};
+
+export type ProblemDetails = {
+  type?: null | string;
+  title?: null | string;
+  status?: null | number | string;
+  detail?: null | string;
+  instance?: null | string;
+};
+
+export type TokenRefreshRequest = {
+  refreshToken: string;
+};
+
+export type UserLoginRequest = {
+  email: string;
+  password: string;
+};
+
+export type UserRegisterRequest = {
+  email: string;
+  password: string;
+};
+
+export type UserRegisterData = {
+  body: UserRegisterRequest;
+  path?: never;
+  query?: never;
+  url: '/api/auth/register';
+};
+
+export type UserRegisterErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Conflict
+   */
+  409: ProblemDetails;
+};
+
+export type UserRegisterError = UserRegisterErrors[keyof UserRegisterErrors];
+
+export type UserRegisterResponses = {
+  /**
+   * OK
+   */
+  200: AuthTokensResponse;
+};
+
+export type UserRegisterResponse = UserRegisterResponses[keyof UserRegisterResponses];
+
+export type UserLoginData = {
+  body: UserLoginRequest;
+  path?: never;
+  query?: never;
+  url: '/api/auth/login';
+};
+
+export type UserLoginErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+};
+
+export type UserLoginError = UserLoginErrors[keyof UserLoginErrors];
+
+export type UserLoginResponses = {
+  /**
+   * OK
+   */
+  200: AuthTokensResponse;
+};
+
+export type UserLoginResponse = UserLoginResponses[keyof UserLoginResponses];
+
+export type TokenRefreshData = {
+  body: TokenRefreshRequest;
+  path?: never;
+  query?: never;
+  url: '/api/auth/refresh';
+};
+
+export type TokenRefreshErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+};
+
+export type TokenRefreshError = TokenRefreshErrors[keyof TokenRefreshErrors];
+
+export type TokenRefreshResponses = {
+  /**
+   * OK
+   */
+  200: AuthTokensResponse;
+};
+
+export type TokenRefreshResponse = TokenRefreshResponses[keyof TokenRefreshResponses];
+
+export type PasswordResetData = {
+  body: PasswordResetRequest;
+  path?: never;
+  query?: never;
+  url: '/api/auth/password/reset';
+};
+
+export type PasswordResetErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+};
+
+export type PasswordResetError = PasswordResetErrors[keyof PasswordResetErrors];
+
+export type PasswordResetResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type PasswordResetResponse = PasswordResetResponses[keyof PasswordResetResponses];
+
+export type PasswordForgotData = {
+  body: PasswordForgotRequest;
+  path?: never;
+  query?: never;
+  url: '/api/auth/password/forgot';
+};
+
+export type PasswordForgotErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+};
+
+export type PasswordForgotError = PasswordForgotErrors[keyof PasswordForgotErrors];
+
+export type PasswordForgotResponses = {
+  /**
+   * OK
+   */
+  200: PasswordForgotResult;
+};
+
+export type PasswordForgotResponse = PasswordForgotResponses[keyof PasswordForgotResponses];
+
+export type LogoutData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/auth/logout';
+};
+
+export type LogoutErrors = {
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+};
+
+export type LogoutError = LogoutErrors[keyof LogoutErrors];
+
+export type LogoutResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type LogoutResponse = LogoutResponses[keyof LogoutResponses];
