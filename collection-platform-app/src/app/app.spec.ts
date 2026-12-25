@@ -1,24 +1,31 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { App } from './app';
+import { provideRouter } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+
+import { App } from 'app/app';
+import { provideTranslateTesting, seedTranslations } from 'app/testing/translate.testing';
 
 describe('App', () => {
   beforeEach(async () => {
+    sessionStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [provideRouter([]), provideHttpClient(), provideTranslateTesting()],
+    }).compileComponents();
+    seedTranslations(TestBed.inject(TranslateService));
   });
 
-  it('should create the app', () => {
+  it('creates the app shell', () => {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    expect(fixture.componentInstance).toBeInstanceOf(App);
   });
 
-  it('should render title', async () => {
+  it('renders the navigation brand', async () => {
     const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, collection-platform-app');
+
+    expect(fixture.nativeElement.textContent).toContain(TestBed.inject(TranslateService).instant('app.title'));
   });
 });

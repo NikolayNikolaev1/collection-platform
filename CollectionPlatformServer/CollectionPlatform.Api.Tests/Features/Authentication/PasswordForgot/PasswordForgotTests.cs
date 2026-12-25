@@ -3,7 +3,6 @@ namespace CollectionPlatform.Api.Tests.Features.Authentication.PasswordForgot;
 using System.Net;
 using System.Net.Http.Json;
 using CollectionPlatform.Api.Features.Authentication;
-using CollectionPlatform.Api.Features.Authentication.PasswordForgot;
 using CollectionPlatform.Api.Tests;
 
 public sealed class PasswordForgotTests(ApiFactory factory) : IClassFixture<ApiFactory>
@@ -11,7 +10,7 @@ public sealed class PasswordForgotTests(ApiFactory factory) : IClassFixture<ApiF
     private readonly HttpClient _client = factory.CreateClient();
 
     [Fact]
-    public async Task ForgotPassword_ReturnsSameMessage_WhetherOrNotEmailExists()
+    public async Task ForgotPassword_ReturnsNoContent_WhetherOrNotEmailExists()
     {
         var existingEmail = AuthenticationTestHelpers.UniqueEmail();
         await AuthenticationTestHelpers.RegisterAsync(_client, existingEmail);
@@ -23,12 +22,9 @@ public sealed class PasswordForgotTests(ApiFactory factory) : IClassFixture<ApiF
             AuthRoutes.PasswordForgot,
             new { email = AuthenticationTestHelpers.UniqueEmail() });
 
-        Assert.Equal(HttpStatusCode.OK, existingResponse.StatusCode);
-        Assert.Equal(HttpStatusCode.OK, missingResponse.StatusCode);
-
-        var existingBody = await existingResponse.Content.ReadFromJsonAsync<PasswordForgotResult>();
-        var missingBody = await missingResponse.Content.ReadFromJsonAsync<PasswordForgotResult>();
-        Assert.Equal(existingBody?.Message, missingBody?.Message);
-        Assert.Equal(PasswordForgotHandler.GenericMessage, existingBody?.Message);
+        Assert.Equal(HttpStatusCode.NoContent, existingResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, missingResponse.StatusCode);
+        Assert.Empty(await existingResponse.Content.ReadAsByteArrayAsync());
+        Assert.Empty(await missingResponse.Content.ReadAsByteArrayAsync());
     }
 }

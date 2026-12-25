@@ -26,10 +26,6 @@ export type PasswordForgotRequest = {
   email: string;
 };
 
-export type PasswordForgotResult = {
-  message: string;
-};
-
 export type PasswordResetRequest = {
   email: string;
   token: string;
@@ -188,9 +184,9 @@ export type PasswordForgotError = PasswordForgotErrors[keyof PasswordForgotError
 
 export type PasswordForgotResponses = {
   /**
-   * OK
+   * No Content
    */
-  200: PasswordForgotResult;
+  204: void;
 };
 
 export type PasswordForgotResponse = PasswordForgotResponses[keyof PasswordForgotResponses];

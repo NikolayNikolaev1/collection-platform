@@ -1,0 +1,17 @@
+<section class="home-page">
+  @if (session.isAuthenticated()) {
+    <h1>{{ 'home.signedInTitle' | translate }}</h1>
+    <p>{{ 'home.signedInSubtitle' | translate }}</p>
+  } @else {
+    <h1>{{ 'home.title' | translate }}</h1>
+    <p>{{ 'home.subtitle' | translate }}</p>
+    <div class="actions">
+      <button mat-flat-button color="primary" type="button" (click)="openLogin()">
+        {{ 'home.ctaLogin' | translate }}
+      </button>
+      <button mat-stroked-button type="button" (click)="openRegister()">
+        {{ 'home.ctaRegister' | translate }}
+      </button>
+    </div>
+  }
+</section>

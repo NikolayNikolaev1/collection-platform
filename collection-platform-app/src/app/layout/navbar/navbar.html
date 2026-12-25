@@ -1,0 +1,26 @@
+<mat-toolbar class="navbar">
+  <a class="brand" routerLink="/">{{ 'app.title' | translate }}</a>
+
+  <span class="spacer"></span>
+
+  <div class="language" role="group" [attr.aria-label]="'nav.language' | translate">
+    <button mat-button type="button" [class.active]="language() === 'en'" (click)="changeLanguage('en')">
+      {{ 'nav.english' | translate }}
+    </button>
+    <button mat-button type="button" [class.active]="language() === 'bg'" (click)="changeLanguage('bg')">
+      {{ 'nav.bulgarian' | translate }}
+    </button>
+  </div>
+
+  @if (session.isAuthenticated()) {
+    @if (session.email() !== null) {
+      <span class="email">{{ 'nav.signedInAs' | translate: { email: session.email() } }}</span>
+    }
+    <button mat-button type="button" (click)="logout()">{{ 'nav.logout' | translate }}</button>
+  } @else {
+    <button mat-button type="button" (click)="openLogin()">{{ 'nav.login' | translate }}</button>
+    <button mat-flat-button color="primary" type="button" (click)="openRegister()">
+      {{ 'nav.register' | translate }}
+    </button>
+  }
+</mat-toolbar>

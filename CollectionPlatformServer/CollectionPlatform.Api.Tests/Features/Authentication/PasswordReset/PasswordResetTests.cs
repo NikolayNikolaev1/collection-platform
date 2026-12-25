@@ -17,7 +17,7 @@ public sealed class PasswordResetTests(ApiFactory factory) : IClassFixture<ApiFa
         var registered = await AuthenticationTestHelpers.RegisterAsync(_client, email);
 
         var forgotResponse = await _client.PostAsJsonAsync(AuthRoutes.PasswordForgot, new { email });
-        Assert.Equal(HttpStatusCode.OK, forgotResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, forgotResponse.StatusCode);
 
         var resetToken = _factory.EmailSender.GetToken(email);
         Assert.False(string.IsNullOrWhiteSpace(resetToken));

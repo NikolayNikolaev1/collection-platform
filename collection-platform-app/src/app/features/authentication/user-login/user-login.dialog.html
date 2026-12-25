@@ -1,0 +1,19 @@
+<h2 mat-dialog-title>{{ 'auth.login.title' | translate }}</h2>
+
+<mat-dialog-content>
+  @let error = store.error();
+  @if (error !== null) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+
+  <app-auth-credentials-form
+    [pending]="store.pending()"
+    submitLabelKey="auth.login.submit"
+    (submitted)="onSubmit($event)"
+  />
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="openForgotPassword()">{{ 'auth.login.forgot' | translate }}</button>
+  <button mat-button type="button" (click)="openRegister()">{{ 'auth.login.register' | translate }}</button>
+</mat-dialog-actions>

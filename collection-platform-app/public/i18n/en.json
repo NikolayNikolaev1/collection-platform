@@ -1,0 +1,78 @@
+{
+  "app": {
+    "title": "Collection Platform",
+    "tagline": "Keep the things you collect in one place."
+  },
+  "nav": {
+    "home": "Home",
+    "login": "Sign in",
+    "register": "Register",
+    "logout": "Sign out",
+    "language": "Language",
+    "english": "English",
+    "bulgarian": "Bulgarian",
+    "signedInAs": "Signed in as {{email}}"
+  },
+  "home": {
+    "title": "Welcome to Collection Platform",
+    "subtitle": "Sign in to manage your collections, or create an account to get started.",
+    "ctaLogin": "Sign in",
+    "ctaRegister": "Create account",
+    "signedInTitle": "You are signed in",
+    "signedInSubtitle": "Your session is active in this browser tab."
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "login": {
+      "title": "Sign in",
+      "submit": "Sign in",
+      "forgot": "Forgot password?",
+      "register": "Need an account? Register",
+      "success": "You are signed in."
+    },
+    "register": {
+      "title": "Create account",
+      "submit": "Register",
+      "login": "Already have an account? Sign in",
+      "success": "Your account is ready."
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "submit": "Send reset instructions",
+      "success": "If an account exists for that email, password reset instructions have been sent.",
+      "backToLogin": "Back to sign in"
+    },
+    "reset": {
+      "title": "Reset password",
+      "submit": "Update password",
+      "success": "Your password was updated. Sign in with your new password.",
+      "missingParams": "This reset link is missing required information.",
+      "backHome": "Back to home"
+    },
+    "logout": {
+      "success": "You are signed out."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "subtitle": "The page you requested does not exist.",
+    "backHome": "Back to home"
+  },
+  "errors": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "minPassword": "Password must be at least 8 characters.",
+    "validation": "Please check the form and try again.",
+    "unauthorized": "You need to sign in again.",
+    "invalidCredentials": "Email or password is incorrect.",
+    "conflict": "Unable to create an account with the provided details.",
+    "generic": "Something went wrong. Try again.",
+    "sessionExpired": "Your session expired. Sign in again."
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel"
+  }
+}

@@ -15,7 +15,6 @@ export type {
   PasswordForgotRequest,
   PasswordForgotResponse,
   PasswordForgotResponses,
-  PasswordForgotResult,
   PasswordResetData,
   PasswordResetError,
   PasswordResetErrors,

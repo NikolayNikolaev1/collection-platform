@@ -1,6 +1,5 @@
 namespace CollectionPlatform.Api.Features.Authentication.PasswordForgot;
 
-using Shared.Auth;
 using Shared.Discovery;
 using Shared.Results;
 
@@ -12,7 +11,7 @@ internal sealed class PasswordForgotEndpoint : IEndpoint
             .WithName("PasswordForgot")
             .WithTags("Authentication")
             .Accepts<PasswordForgotRequest>("application/json")
-            .Produces<PasswordForgotResult>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status204NoContent)
             .ProducesValidationProblem();
     }
 
@@ -20,5 +19,5 @@ internal sealed class PasswordForgotEndpoint : IEndpoint
         PasswordForgotRequest request,
         PasswordForgotHandler handler,
         CancellationToken cancellationToken) =>
-        EndpointResults.OkOrError(request, handler.HandleAsync, cancellationToken);
+        EndpointResults.NoContentOrError(request, handler.HandleAsync, cancellationToken);
 }
