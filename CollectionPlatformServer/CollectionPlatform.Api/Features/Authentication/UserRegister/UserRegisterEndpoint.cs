@@ -1,5 +1,6 @@
 namespace CollectionPlatform.Api.Features.Authentication.UserRegister;
 
+using CollectionPlatform.Api.Shared.Auth.Session;
 using Shared.Auth;
 using Shared.Discovery;
 using Shared.Results;

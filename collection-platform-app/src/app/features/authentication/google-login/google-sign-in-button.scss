@@ -1,0 +1,21 @@
+.google-sign-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+
+  &.pending {
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .google-button-host {
+    min-height: 40px;
+  }
+
+  .unavailable {
+    margin: 0;
+    color: var(--mat-sys-on-surface-variant);
+    text-align: center;
+  }
+}

@@ -6,7 +6,7 @@ Create an account, sign in, and manage your collections from the web app. The pr
 
 ## What you can do
 
-- Create an account and sign in securely
+- Create an account and sign in securely, including with a Google account
 - Recover access if you forget your password
 - Switch the interface between English and Bulgarian
 - Start from a simple home page and grow into collection management

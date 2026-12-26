@@ -1,0 +1,6 @@
+<div class="google-sign-in" [class.pending]="pending()">
+  <div #buttonHost class="google-button-host"></div>
+  @if (unavailable()) {
+    <p class="unavailable" role="status">{{ 'auth.google.unavailable' | translate }}</p>
+  }
+</div>

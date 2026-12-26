@@ -1,16 +1,20 @@
 <h2 mat-dialog-title>{{ 'auth.login.title' | translate }}</h2>
 
 <mat-dialog-content>
-  @let error = store.error();
+  @let error = errorMessage();
   @if (error !== null) {
     <p class="error" role="alert">{{ error }}</p>
   }
 
   <app-auth-credentials-form
-    [pending]="store.pending()"
+    [pending]="isPending()"
     submitLabelKey="auth.login.submit"
     (submitted)="onSubmit($event)"
   />
+
+  <p class="or">{{ 'auth.or' | translate }}</p>
+
+  <app-google-sign-in-button [pending]="isPending()" (credential)="onGoogleCredential($event)" />
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">

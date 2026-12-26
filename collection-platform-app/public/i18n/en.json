@@ -25,6 +25,10 @@
     "email": "Email",
     "password": "Password",
     "newPassword": "New password",
+    "or": "or",
+    "google": {
+      "unavailable": "Google sign-in is unavailable right now."
+    },
     "login": {
       "title": "Sign in",
       "submit": "Sign in",
@@ -67,7 +71,9 @@
     "validation": "Please check the form and try again.",
     "unauthorized": "You need to sign in again.",
     "invalidCredentials": "Email or password is incorrect.",
+    "googleSignInFailed": "Google sign-in failed. Try again.",
     "conflict": "Unable to create an account with the provided details.",
+    "emailAlreadyInUse": "This email is already in use.",
     "generic": "Something went wrong. Try again.",
     "sessionExpired": "Your session expired. Sign in again."
   },

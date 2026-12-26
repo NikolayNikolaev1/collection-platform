@@ -3,6 +3,12 @@
 export type {
   AuthTokensResponse,
   ClientOptions,
+  GoogleLoginData,
+  GoogleLoginError,
+  GoogleLoginErrors,
+  GoogleLoginRequest,
+  GoogleLoginResponse,
+  GoogleLoginResponses,
   HttpValidationProblemDetails,
   LogoutData,
   LogoutError,

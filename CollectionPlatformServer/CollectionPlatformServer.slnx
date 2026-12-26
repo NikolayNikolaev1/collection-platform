@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="CollectionPlatform.Api.Tests/CollectionPlatform.Api.Tests.csproj" />
+  <Project Path="CollectionPlatform.Tests/CollectionPlatform.Tests.csproj" />
   <Project Path="CollectionPlatform.Api/CollectionPlatform.Api.csproj" />
 </Solution>

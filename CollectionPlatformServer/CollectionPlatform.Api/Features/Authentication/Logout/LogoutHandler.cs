@@ -1,5 +1,6 @@
 namespace CollectionPlatform.Api.Features.Authentication.Logout;
 
+using CollectionPlatform.Api.Shared.Auth.Session;
 using Microsoft.AspNetCore.Identity;
 using Shared.Auth;
 using Shared.Discovery;

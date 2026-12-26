@@ -6,6 +6,7 @@ Angular 22 client for Collection Platform.
 
 - Node.js and npm
 - The API running at `https://localhost:7111`
+- A Google OAuth Web client ID that matches the API `Google:ClientId`
 
 ## Install and run
 
@@ -15,7 +16,7 @@ npm install
 npm start
 ```
 
-The client runs at `http://localhost:4200`. The development build reads `apiBaseUrl` from `src/environments/environment.development.ts`.
+The client runs at `http://localhost:4200`. The development build reads `apiBaseUrl` and `googleClientId` from `src/environments/environment.development.ts`. Set `googleClientId` to the same public Client ID stored in the API user secrets. The Google Cloud OAuth client must allow the JavaScript origin `http://localhost:4200`.
 
 Format the project with:
 
@@ -29,7 +30,7 @@ Imports use absolute `environments/...` and `app/...` paths. Prettier keeps `@an
 
 The client follows the API vertical slices:
 
-- `src/environments` — build-time API base URL
+- `src/environments` — build-time API base URL and public Google Client ID
 - `src/app/core` — session, HTTP, i18n, notifications, generated API types
 - `src/app/layout` — application chrome such as the navbar
 - `src/app/features` — home, authentication slices, not-found
@@ -58,6 +59,7 @@ The client calls:
 
 - `POST /api/auth/register`
 - `POST /api/auth/login`
+- `POST /api/auth/google`
 - `POST /api/auth/refresh`
 - `POST /api/auth/logout`
 - `POST /api/auth/password/forgot` (`204`, success copy comes from the UI)
@@ -73,11 +75,13 @@ The client calls:
 ## Authentication UI
 
 - Navbar: sign in, register, language switch, sign out
-- Login dialog: forgot-password and register links
-- Register dialog
+- Login dialog: forgot-password and register links, plus Google sign-in
+- Register dialog with Google sign-in
 - Forgot-password dialog
 - Reset-password page using `email` and `token` query parameters from the development reset URL
 - Material snackbars for success and failure notices
+
+Google sign-in lives in `features/authentication/google-login`. GIS types and script loading live in `google-identity.types.ts` and `google-identity.util.ts`. The login and register dialogs keep the email/password form and render the Google button beside it. Registering with an email that already has an account shows that the email is already in use.
 
 ## Tests
 

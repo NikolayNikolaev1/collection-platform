@@ -1,5 +1,6 @@
 namespace CollectionPlatform.Api.Features.Authentication.PasswordForgot;
 
+using CollectionPlatform.Api.Shared.Auth.Email;
 using Microsoft.AspNetCore.Identity;
 using Shared.Auth;
 using Shared.Discovery;

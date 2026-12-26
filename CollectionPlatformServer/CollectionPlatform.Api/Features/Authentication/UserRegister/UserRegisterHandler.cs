@@ -1,5 +1,7 @@
 namespace CollectionPlatform.Api.Features.Authentication.UserRegister;
 
+using CollectionPlatform.Api.Shared.Auth.Email;
+using CollectionPlatform.Api.Shared.Auth.Session;
 using Microsoft.AspNetCore.Identity;
 using Shared.Auth;
 using Shared.Discovery;
@@ -8,14 +10,15 @@ using Shared.Results;
 
 public sealed class UserRegisterHandler(
     UserManager<User> userManager,
-    AuthSessionService authSessionService) : IScopedService
+    AuthSessionService authSessionService,
+    IEmailSender emailSender) : IScopedService
 {
     public async Task<Result<AuthTokensResponse>> HandleAsync(
         UserRegisterRequest request,
         CancellationToken cancellationToken)
     {
         var existingUser = await userManager.FindByEmailAsync(request.Email);
-        if (existingUser is not null) return Error.Conflict(UserRegisterMessages.AccountCreationFailed);
+        if (existingUser is not null) return Error.Conflict(UserRegisterMessages.EmailAlreadyInUse);
 
         var user = new User
         {
@@ -27,7 +30,7 @@ public sealed class UserRegisterHandler(
         if (!createResult.Succeeded)
         {
             var isDuplicateEmail = createResult.Errors.Any(error => error.Code is "DuplicateEmail" or "DuplicateUserName");
-            if (isDuplicateEmail) return Error.Conflict(UserRegisterMessages.AccountCreationFailed);
+            if (isDuplicateEmail) return Error.Conflict(UserRegisterMessages.EmailAlreadyInUse);
 
             var errors = createResult.Errors
                 .GroupBy(error => nameof(request.Password))
@@ -38,6 +41,7 @@ public sealed class UserRegisterHandler(
             return Error.Validation(errors);
         }
 
+        await emailSender.SendWelcomeAsync(request.Email, cancellationToken);
         return await authSessionService.IssueAsync(user, cancellationToken);
     }
 }

@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
@@ -8,6 +8,7 @@ import { AuthTokensResponse, UserRegisterRequest } from 'app/core/api';
 import { AUTH_API_ROUTES } from 'app/core/auth/auth-routes';
 import { AuthSessionStore } from 'app/core/auth/auth-session.store';
 import { runPendingAction } from 'app/core/http/pending-action';
+import { mapHttpError } from 'app/core/http/problem-details';
 
 @Injectable()
 export class UserRegisterStore {
@@ -23,6 +24,7 @@ export class UserRegisterStore {
       pending: this.pending,
       error: this.error,
       translate: this.translate,
+      mapError: (error) => this.toMessage(error),
       action: () =>
         firstValueFrom(
           this.http.post<AuthTokensResponse>(`${environment.apiBaseUrl}${AUTH_API_ROUTES.register}`, request),
@@ -32,5 +34,13 @@ export class UserRegisterStore {
 
     this.session.setTokens(tokens);
     return true;
+  }
+
+  private toMessage(error: unknown): string {
+    if (error instanceof HttpErrorResponse && error.status === 409) {
+      return this.translate.instant('errors.emailAlreadyInUse');
+    }
+
+    return mapHttpError(error, this.translate);
   }
 }

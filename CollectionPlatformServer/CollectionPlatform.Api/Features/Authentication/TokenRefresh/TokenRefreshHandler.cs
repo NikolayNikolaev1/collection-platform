@@ -1,5 +1,6 @@
 namespace CollectionPlatform.Api.Features.Authentication.TokenRefresh;
 
+using CollectionPlatform.Api.Shared.Auth.Session;
 using Shared.Auth;
 using Shared.Discovery;
 using Shared.Results;

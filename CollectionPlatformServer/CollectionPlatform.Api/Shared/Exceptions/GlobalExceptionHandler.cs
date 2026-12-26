@@ -13,7 +13,7 @@ internal sealed class GlobalExceptionHandler(
         Exception exception,
         CancellationToken cancellationToken)
     {
-        logger.LogError(exception, "An unexpected error occurred while processing the request.");
+        logger.UnexpectedError(exception);
 
         httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
 

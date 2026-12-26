@@ -11,6 +11,10 @@ export type AuthTokensResponse = {
   refreshTokenExpiresAt: string;
 };
 
+export type GoogleLoginRequest = {
+  idToken: string;
+};
+
 export type HttpValidationProblemDetails = {
   type?: null | string;
   title?: null | string;
@@ -215,3 +219,32 @@ export type LogoutResponses = {
 };
 
 export type LogoutResponse = LogoutResponses[keyof LogoutResponses];
+
+export type GoogleLoginData = {
+  body: GoogleLoginRequest;
+  path?: never;
+  query?: never;
+  url: '/api/auth/google';
+};
+
+export type GoogleLoginErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+};
+
+export type GoogleLoginError = GoogleLoginErrors[keyof GoogleLoginErrors];
+
+export type GoogleLoginResponses = {
+  /**
+   * OK
+   */
+  200: AuthTokensResponse;
+};
+
+export type GoogleLoginResponse = GoogleLoginResponses[keyof GoogleLoginResponses];

@@ -40,14 +40,14 @@ describe('UserRegisterStore', () => {
     expect(store.pending()).toBe(false);
   });
 
-  it('maps 409 to the generic conflict message', async () => {
+  it('maps 409 to the email already in use message', async () => {
     const resultPromise = store.submit({ email: 'ada@example.com', password: 'Password1!' });
     httpMock
       .expectOne(`${environment.apiBaseUrl}${AUTH_API_ROUTES.register}`)
       .flush(null, { status: 409, statusText: 'Conflict' });
 
     await expect(resultPromise).resolves.toBe(false);
-    expect(store.error()).toBe(translate.instant('errors.conflict'));
+    expect(store.error()).toBe(translate.instant('errors.emailAlreadyInUse'));
     expect(store.pending()).toBe(false);
   });
 });
