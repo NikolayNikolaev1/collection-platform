@@ -7,7 +7,7 @@ import { AuthCredentials } from 'app/core/auth/auth-credentials';
 import { NotificationService } from 'app/core/notifications/notification.service';
 import { AuthDialogService } from 'app/features/authentication/auth-dialog.service';
 import { GoogleLoginStore } from 'app/features/authentication/google-login/google-login.store';
-import { GoogleSignInButton } from 'app/features/authentication/google-login/google-sign-in-button';
+import { GoogleSignInButton } from 'app/features/authentication/google-login/google-sign-in-button/google-sign-in-button';
 import { UserLoginStore } from 'app/features/authentication/user-login/user-login.store';
 import { AuthCredentialsForm } from 'app/shared/ui/auth-credentials-form/auth-credentials-form';
 
