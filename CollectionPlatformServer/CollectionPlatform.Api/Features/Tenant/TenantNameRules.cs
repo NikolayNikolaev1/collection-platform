@@ -3,7 +3,6 @@ namespace CollectionPlatform.Api.Features.Tenant;
 using Microsoft.EntityFrameworkCore;
 using Shared.Database;
 using Shared.Results;
-using Shared.Tenants;
 
 internal static class TenantNameRules
 {

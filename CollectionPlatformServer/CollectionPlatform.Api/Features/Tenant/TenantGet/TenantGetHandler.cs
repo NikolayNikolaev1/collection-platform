@@ -2,7 +2,6 @@ namespace CollectionPlatform.Api.Features.Tenant.TenantGet;
 
 using Shared.Discovery;
 using Shared.Results;
-using Shared.Tenants;
 using System.Security.Claims;
 
 public sealed class TenantGetHandler(TenantAccessService tenantAccessService) : IScopedService

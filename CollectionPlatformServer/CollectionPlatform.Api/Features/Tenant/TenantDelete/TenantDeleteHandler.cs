@@ -3,7 +3,6 @@ namespace CollectionPlatform.Api.Features.Tenant.TenantDelete;
 using Shared.Database;
 using Shared.Discovery;
 using Shared.Results;
-using Shared.Tenants;
 using System.Security.Claims;
 
 public sealed class TenantDeleteHandler(

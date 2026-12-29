@@ -1,4 +1,4 @@
-namespace CollectionPlatform.Api.Shared.Tenants;
+namespace CollectionPlatform.Api.Features.Tenant;
 
 internal static class TenantMessages
 {

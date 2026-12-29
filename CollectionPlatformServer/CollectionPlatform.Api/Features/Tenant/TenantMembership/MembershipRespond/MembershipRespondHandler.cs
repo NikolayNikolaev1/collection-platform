@@ -5,7 +5,6 @@ using Shared.Database;
 using Shared.Discovery;
 using Shared.Domain.Enums;
 using Shared.Results;
-using Shared.Tenants;
 using System.Security.Claims;
 
 public sealed class MembershipRespondHandler(

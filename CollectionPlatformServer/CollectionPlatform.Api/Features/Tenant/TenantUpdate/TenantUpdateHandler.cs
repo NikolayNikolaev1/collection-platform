@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using Shared.Database;
 using Shared.Discovery;
 using Shared.Results;
-using Shared.Tenants;
 using System.Security.Claims;
 
 public sealed class TenantUpdateHandler(

@@ -1,4 +1,4 @@
-namespace CollectionPlatform.Api.Shared.Tenants;
+namespace CollectionPlatform.Api.Features.Tenant;
 
 using Microsoft.EntityFrameworkCore;
 using Shared.Auth;
@@ -8,6 +8,7 @@ using Shared.Domain.Entities;
 using Shared.Domain.Enums;
 using Shared.Results;
 using System.Security.Claims;
+using TenantMembershipEntity = Shared.Domain.Entities.TenantMembership;
 
 public sealed class TenantAccessService(CollectionPlatformDbContext dbContext) : IScopedService
 {
@@ -20,7 +21,7 @@ public sealed class TenantAccessService(CollectionPlatformDbContext dbContext) :
         return tenant is null ? Error.NotFound(TenantMessages.NotFound) : Result.Success(tenant);
     }
 
-    public async Task<Result<(Guid UserId, Tenant Tenant, TenantMembership Membership)>> GetActiveAccessAsync(
+    public async Task<Result<(Guid UserId, Tenant Tenant, TenantMembershipEntity Membership)>> GetActiveAccessAsync(
         ClaimsPrincipal principal,
         Guid tenantId,
         CancellationToken cancellationToken)
@@ -34,7 +35,7 @@ public sealed class TenantAccessService(CollectionPlatformDbContext dbContext) :
         return Result.Success((userIdResult.Value, accessResult.Value.Tenant, accessResult.Value.Membership));
     }
 
-    public async Task<TenantMembership?> GetMembershipAsync(
+    public async Task<TenantMembershipEntity?> GetMembershipAsync(
         Guid userId,
         Guid tenantId,
         CancellationToken cancellationToken) =>
@@ -42,21 +43,21 @@ public sealed class TenantAccessService(CollectionPlatformDbContext dbContext) :
             item => item.TenantId == tenantId && item.UserId == userId,
             cancellationToken);
 
-    public static Result RequireManager(TenantMembership membership)
+    public static Result RequireManager(TenantMembershipEntity membership)
     {
         if (membership.Role is TenantRole.Owner or TenantRole.Admin) return Result.Success();
 
         return Error.Forbidden(TenantMessages.Forbidden);
     }
 
-    public static Result RequireOwner(TenantMembership membership)
+    public static Result RequireOwner(TenantMembershipEntity membership)
     {
         if (membership.Role is TenantRole.Owner) return Result.Success();
 
         return Error.Forbidden(TenantMessages.Forbidden);
     }
 
-    private async Task<Result<(Tenant Tenant, TenantMembership Membership)>> GetActiveAccessAsync(
+    private async Task<Result<(Tenant Tenant, TenantMembershipEntity Membership)>> GetActiveAccessAsync(
         Guid userId,
         Guid tenantId,
         CancellationToken cancellationToken)

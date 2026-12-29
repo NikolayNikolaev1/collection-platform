@@ -7,7 +7,6 @@ using Shared.Discovery;
 using Shared.Domain.Entities;
 using Shared.Domain.Enums;
 using Shared.Results;
-using Shared.Tenants;
 using System.Security.Claims;
 
 public sealed class TenantCreateHandler(CollectionPlatformDbContext dbContext) : IScopedService
