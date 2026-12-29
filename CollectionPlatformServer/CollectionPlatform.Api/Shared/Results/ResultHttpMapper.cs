@@ -12,6 +12,7 @@ internal static class ResultHttpMapper
         {
             ErrorType.Validation => result.ToValidationProblem(),
             ErrorType.Unauthorized => TypedResults.Unauthorized(),
+            ErrorType.Forbidden => result.ToProblem(StatusCodes.Status403Forbidden),
             ErrorType.Conflict => result.ToProblem(StatusCodes.Status409Conflict),
             ErrorType.NotFound => result.ToProblem(StatusCodes.Status404NotFound),
             _ => throw new InvalidOperationException(result.Error?.Message ?? "Unexpected failure.")

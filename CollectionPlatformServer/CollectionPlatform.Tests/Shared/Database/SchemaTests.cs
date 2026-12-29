@@ -5,10 +5,10 @@ using CollectionPlatform.Tests;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
-public sealed class IdentitySchemaTests(ApiFactory factory) : IClassFixture<ApiFactory>
+public sealed class SchemaTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
     [Fact]
-    public async Task MigratedSchema_ContainsIdentityUserTables()
+    public async Task MigratedSchema_ContainsExpectedTables()
     {
         using var scope = factory.Services.CreateScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<CollectionPlatformDbContext>();
@@ -20,5 +20,7 @@ public sealed class IdentitySchemaTests(ApiFactory factory) : IClassFixture<ApiF
         Assert.Contains("UserClaims", tables);
         Assert.Contains("UserLogins", tables);
         Assert.Contains("UserTokens", tables);
+        Assert.Contains("Tenants", tables);
+        Assert.Contains("TenantMemberships", tables);
     }
 }

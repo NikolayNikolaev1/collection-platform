@@ -10,11 +10,15 @@ public sealed class CollectionPlatformDbContext : IdentityUserContext<User, Guid
     public CollectionPlatformDbContext(DbContextOptions<CollectionPlatformDbContext> options)
         : base(options) { }
 
+    public DbSet<Tenant> Tenants { get; set; }
+
+    public DbSet<TenantMembership> TenantMemberships { get; set; }
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
 
-        builder.Entity<User>(b => b.ToTable("Users"));
+        builder.ApplyConfigurationsFromAssembly(typeof(CollectionPlatformDbContext).Assembly);
         builder.Entity<IdentityUserClaim<Guid>>(b => b.ToTable("UserClaims"));
         builder.Entity<IdentityUserLogin<Guid>>(b => b.ToTable("UserLogins"));
         builder.Entity<IdentityUserToken<Guid>>(b => b.ToTable("UserTokens"));

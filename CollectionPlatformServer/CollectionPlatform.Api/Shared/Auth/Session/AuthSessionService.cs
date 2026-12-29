@@ -1,9 +1,9 @@
 namespace CollectionPlatform.Api.Shared.Auth.Session;
 
-using CollectionPlatform.Api.Shared.Auth.Jwt;
+using Auth.Jwt;
+using Discovery;
 using Domain.Entities;
-using Shared.Discovery;
-using Shared.Results;
+using Results;
 
 public sealed class AuthSessionService(
     JwtTokenService jwtTokenService,
@@ -21,5 +21,13 @@ public sealed class AuthSessionService(
             accessTokenExpiresAt,
             refreshResult.Value.Token,
             refreshResult.Value.ExpiresAt));
+    }
+
+    public async Task<Result<AuthTokensResponse>> ReissueAsync(User user, CancellationToken cancellationToken)
+    {
+        var revokeResult = await refreshTokenService.RevokeAsync(user);
+        if (revokeResult.IsFailure) return revokeResult.Error!;
+
+        return await IssueAsync(user, cancellationToken);
     }
 }

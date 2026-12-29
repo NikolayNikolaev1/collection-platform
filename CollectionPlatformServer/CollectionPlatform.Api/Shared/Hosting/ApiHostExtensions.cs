@@ -1,14 +1,17 @@
 namespace CollectionPlatform.Api.Shared.Hosting;
 
-using CollectionPlatform.Api.Shared.Discovery;
-using CollectionPlatform.Api.Shared.Exceptions;
-using CollectionPlatform.Api.Shared.OpenApi;
+using Discovery;
+using Exceptions;
+using OpenApi;
+using System.Text.Json.Serialization;
 
 internal static class ApiHostExtensions
 {
     public static WebApplicationBuilder AddApiHost(this WebApplicationBuilder builder)
     {
         builder.Services.AddAuthorization();
+        builder.Services.ConfigureHttpJsonOptions(options =>
+            options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
         builder.Services.AddCors(options =>
         {
             options.AddDefaultPolicy(policy =>

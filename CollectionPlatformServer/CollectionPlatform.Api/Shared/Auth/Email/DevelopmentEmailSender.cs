@@ -48,6 +48,42 @@ public sealed class DevelopmentEmailSender(
         }
     }
 
+    public async Task SendEmailChangeAsync(string email, string changeToken, CancellationToken cancellationToken)
+    {
+        var frontendBaseUrl = configuration["App:FrontendBaseUrl"] ?? "http://localhost:4200";
+        var confirmUrl = string.Format(
+            EmailTemplates.EmailChangeUrl,
+            frontendBaseUrl.TrimEnd('/'),
+            Uri.EscapeDataString(email),
+            Uri.EscapeDataString(changeToken));
+        var body = string.Format(EmailTemplates.EmailChangeBody, Environment.NewLine, confirmUrl);
+
+        try
+        {
+            await SendEmailAsync(email, EmailTemplates.EmailChangeSubject, body, cancellationToken);
+            logger.EmailChangeEmailSent(email);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            logger.EmailChangeEmailFailed(exception, email);
+        }
+    }
+
+    public async Task SendTenantInviteAsync(string email, string tenantName, CancellationToken cancellationToken)
+    {
+        var body = string.Format(EmailTemplates.TenantInviteBody, Environment.NewLine, tenantName);
+
+        try
+        {
+            await SendEmailAsync(email, EmailTemplates.TenantInviteSubject, body, cancellationToken);
+            logger.TenantInviteEmailSent(email);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            logger.TenantInviteEmailFailed(exception, email);
+        }
+    }
+
     private async Task SendEmailAsync(
         string toEmail,
         string subject,

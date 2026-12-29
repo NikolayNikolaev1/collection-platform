@@ -4,11 +4,33 @@ export type ClientOptions = {
   baseUrl: `${string}://${string}` | (string & {});
 };
 
+export type AccountResponse = {
+  email: string;
+  firstName: null | string;
+  lastName: null | string;
+  hasPassword: boolean;
+};
+
+export type AccountUpdateRequest = {
+  firstName?: null | string;
+  lastName?: null | string;
+};
+
 export type AuthTokensResponse = {
   accessToken: string;
   accessTokenExpiresAt: string;
   refreshToken: string;
   refreshTokenExpiresAt: string;
+};
+
+export type EmailChangeConfirmRequest = {
+  email: string;
+  token: string;
+};
+
+export type EmailChangeRequestRequest = {
+  email: string;
+  currentPassword?: null | string;
 };
 
 export type GoogleLoginRequest = {
@@ -24,6 +46,33 @@ export type HttpValidationProblemDetails = {
   errors?: {
     [key: string]: Array<string>;
   };
+};
+
+export type MembershipInviteRequest = {
+  email: string;
+  role: TenantRole;
+};
+
+export type MembershipRespondRequest = {
+  accepted?: boolean;
+};
+
+export type MembershipResponse = {
+  userId: string;
+  email: string;
+  firstName: null | string;
+  lastName: null | string;
+  status: TenantMembershipStatus;
+  role: TenantRole;
+};
+
+export type MembershipRoleUpdateRequest = {
+  role: TenantRole;
+};
+
+export type PasswordChangeRequest = {
+  currentPassword?: null | string;
+  newPassword: string;
 };
 
 export type PasswordForgotRequest = {
@@ -44,6 +93,31 @@ export type ProblemDetails = {
   instance?: null | string;
 };
 
+export type TenantCreateRequest = {
+  name: string;
+};
+
+export type TenantInvitationListResponse = {
+  tenantId: string;
+  tenantName: string;
+  role: TenantRole;
+};
+
+export type TenantMembershipStatus = 'None' | 'Invited' | 'Active' | 'Declined' | 'Removed';
+
+export type TenantResponse = {
+  id: string;
+  name: string;
+  ownerId: string;
+  role: TenantRole;
+};
+
+export type TenantRole = 'None' | 'Owner' | 'Admin' | 'Member';
+
+export type TenantUpdateRequest = {
+  name: string;
+};
+
 export type TokenRefreshRequest = {
   refreshToken: string;
 };
@@ -57,6 +131,376 @@ export type UserRegisterRequest = {
   email: string;
   password: string;
 };
+
+export type TenantDeleteData = {
+  body?: never;
+  path: {
+    tenantId: string;
+  };
+  query?: never;
+  url: '/api/tenants/{tenantId}';
+};
+
+export type TenantDeleteErrors = {
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+  /**
+   * Not Found
+   */
+  404: ProblemDetails;
+};
+
+export type TenantDeleteError = TenantDeleteErrors[keyof TenantDeleteErrors];
+
+export type TenantDeleteResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type TenantDeleteResponse = TenantDeleteResponses[keyof TenantDeleteResponses];
+
+export type TenantGetData = {
+  body?: never;
+  path: {
+    tenantId: string;
+  };
+  query?: never;
+  url: '/api/tenants/{tenantId}';
+};
+
+export type TenantGetErrors = {
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Not Found
+   */
+  404: ProblemDetails;
+};
+
+export type TenantGetError = TenantGetErrors[keyof TenantGetErrors];
+
+export type TenantGetResponses = {
+  /**
+   * OK
+   */
+  200: TenantResponse;
+};
+
+export type TenantGetResponse = TenantGetResponses[keyof TenantGetResponses];
+
+export type TenantUpdateData = {
+  body: TenantUpdateRequest;
+  path: {
+    tenantId: string;
+  };
+  query?: never;
+  url: '/api/tenants/{tenantId}';
+};
+
+export type TenantUpdateErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+  /**
+   * Not Found
+   */
+  404: ProblemDetails;
+  /**
+   * Conflict
+   */
+  409: ProblemDetails;
+};
+
+export type TenantUpdateError = TenantUpdateErrors[keyof TenantUpdateErrors];
+
+export type TenantUpdateResponses = {
+  /**
+   * OK
+   */
+  200: TenantResponse;
+};
+
+export type TenantUpdateResponse = TenantUpdateResponses[keyof TenantUpdateResponses];
+
+export type MembershipRoleUpdateData = {
+  body: MembershipRoleUpdateRequest;
+  path: {
+    tenantId: string;
+    userId: string;
+  };
+  query?: never;
+  url: '/api/tenants/{tenantId}/memberships/{userId}/role';
+};
+
+export type MembershipRoleUpdateErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+  /**
+   * Not Found
+   */
+  404: ProblemDetails;
+  /**
+   * Conflict
+   */
+  409: ProblemDetails;
+};
+
+export type MembershipRoleUpdateError = MembershipRoleUpdateErrors[keyof MembershipRoleUpdateErrors];
+
+export type MembershipRoleUpdateResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type MembershipRoleUpdateResponse = MembershipRoleUpdateResponses[keyof MembershipRoleUpdateResponses];
+
+export type MembershipRespondData = {
+  body: MembershipRespondRequest;
+  path: {
+    tenantId: string;
+  };
+  query?: never;
+  url: '/api/tenants/{tenantId}/memberships/respond';
+};
+
+export type MembershipRespondErrors = {
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Not Found
+   */
+  404: ProblemDetails;
+  /**
+   * Conflict
+   */
+  409: ProblemDetails;
+};
+
+export type MembershipRespondError = MembershipRespondErrors[keyof MembershipRespondErrors];
+
+export type MembershipRespondResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type MembershipRespondResponse = MembershipRespondResponses[keyof MembershipRespondResponses];
+
+export type MembershipRemoveData = {
+  body?: never;
+  path: {
+    tenantId: string;
+    userId: string;
+  };
+  query?: never;
+  url: '/api/tenants/{tenantId}/memberships/{userId}';
+};
+
+export type MembershipRemoveErrors = {
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+  /**
+   * Not Found
+   */
+  404: ProblemDetails;
+  /**
+   * Conflict
+   */
+  409: ProblemDetails;
+};
+
+export type MembershipRemoveError = MembershipRemoveErrors[keyof MembershipRemoveErrors];
+
+export type MembershipRemoveResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type MembershipRemoveResponse = MembershipRemoveResponses[keyof MembershipRemoveResponses];
+
+export type MembershipListData = {
+  body?: never;
+  path: {
+    tenantId: string;
+  };
+  query?: {
+    Status?: TenantMembershipStatus;
+  };
+  url: '/api/tenants/{tenantId}/memberships';
+};
+
+export type MembershipListErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+  /**
+   * Not Found
+   */
+  404: ProblemDetails;
+};
+
+export type MembershipListError = MembershipListErrors[keyof MembershipListErrors];
+
+export type MembershipListResponses = {
+  /**
+   * OK
+   */
+  200: Array<MembershipResponse>;
+};
+
+export type MembershipListResponse = MembershipListResponses[keyof MembershipListResponses];
+
+export type MembershipInviteData = {
+  body: MembershipInviteRequest;
+  path: {
+    tenantId: string;
+  };
+  query?: never;
+  url: '/api/tenants/{tenantId}/memberships';
+};
+
+export type MembershipInviteErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+  /**
+   * Not Found
+   */
+  404: ProblemDetails;
+  /**
+   * Conflict
+   */
+  409: ProblemDetails;
+};
+
+export type MembershipInviteError = MembershipInviteErrors[keyof MembershipInviteErrors];
+
+export type MembershipInviteResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type MembershipInviteResponse = MembershipInviteResponses[keyof MembershipInviteResponses];
+
+export type TenantListData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/tenants';
+};
+
+export type TenantListErrors = {
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+};
+
+export type TenantListError = TenantListErrors[keyof TenantListErrors];
+
+export type TenantListResponses = {
+  /**
+   * OK
+   */
+  200: Array<TenantResponse>;
+};
+
+export type TenantListResponse = TenantListResponses[keyof TenantListResponses];
+
+export type TenantCreateData = {
+  body: TenantCreateRequest;
+  path?: never;
+  query?: never;
+  url: '/api/tenants';
+};
+
+export type TenantCreateErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Conflict
+   */
+  409: ProblemDetails;
+};
+
+export type TenantCreateError = TenantCreateErrors[keyof TenantCreateErrors];
+
+export type TenantCreateResponses = {
+  /**
+   * OK
+   */
+  200: TenantResponse;
+};
+
+export type TenantCreateResponse = TenantCreateResponses[keyof TenantCreateResponses];
 
 export type UserRegisterData = {
   body: UserRegisterRequest;
@@ -248,3 +692,177 @@ export type GoogleLoginResponses = {
 };
 
 export type GoogleLoginResponse = GoogleLoginResponses[keyof GoogleLoginResponses];
+
+export type TenantInvitationListData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/account/invitations';
+};
+
+export type TenantInvitationListErrors = {
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+};
+
+export type TenantInvitationListError = TenantInvitationListErrors[keyof TenantInvitationListErrors];
+
+export type TenantInvitationListResponses = {
+  /**
+   * OK
+   */
+  200: Array<TenantInvitationListResponse>;
+};
+
+export type TenantInvitationListResponse2 = TenantInvitationListResponses[keyof TenantInvitationListResponses];
+
+export type PasswordChangeData = {
+  body: PasswordChangeRequest;
+  path?: never;
+  query?: never;
+  url: '/api/account/password';
+};
+
+export type PasswordChangeErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+};
+
+export type PasswordChangeError = PasswordChangeErrors[keyof PasswordChangeErrors];
+
+export type PasswordChangeResponses = {
+  /**
+   * OK
+   */
+  200: AuthTokensResponse;
+};
+
+export type PasswordChangeResponse = PasswordChangeResponses[keyof PasswordChangeResponses];
+
+export type EmailChangeRequestData = {
+  body: EmailChangeRequestRequest;
+  path?: never;
+  query?: never;
+  url: '/api/account/email';
+};
+
+export type EmailChangeRequestErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Conflict
+   */
+  409: ProblemDetails;
+};
+
+export type EmailChangeRequestError = EmailChangeRequestErrors[keyof EmailChangeRequestErrors];
+
+export type EmailChangeRequestResponses = {
+  /**
+   * No Content
+   */
+  204: void;
+};
+
+export type EmailChangeRequestResponse = EmailChangeRequestResponses[keyof EmailChangeRequestResponses];
+
+export type EmailChangeConfirmData = {
+  body: EmailChangeConfirmRequest;
+  path?: never;
+  query?: never;
+  url: '/api/account/email/confirm';
+};
+
+export type EmailChangeConfirmErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Conflict
+   */
+  409: ProblemDetails;
+};
+
+export type EmailChangeConfirmError = EmailChangeConfirmErrors[keyof EmailChangeConfirmErrors];
+
+export type EmailChangeConfirmResponses = {
+  /**
+   * OK
+   */
+  200: AuthTokensResponse;
+};
+
+export type EmailChangeConfirmResponse = EmailChangeConfirmResponses[keyof EmailChangeConfirmResponses];
+
+export type AccountGetData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/account';
+};
+
+export type AccountGetErrors = {
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+};
+
+export type AccountGetError = AccountGetErrors[keyof AccountGetErrors];
+
+export type AccountGetResponses = {
+  /**
+   * OK
+   */
+  200: AccountResponse;
+};
+
+export type AccountGetResponse = AccountGetResponses[keyof AccountGetResponses];
+
+export type AccountUpdateData = {
+  body: AccountUpdateRequest;
+  path?: never;
+  query?: never;
+  url: '/api/account';
+};
+
+export type AccountUpdateErrors = {
+  /**
+   * Bad Request
+   */
+  400: HttpValidationProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+};
+
+export type AccountUpdateError = AccountUpdateErrors[keyof AccountUpdateErrors];
+
+export type AccountUpdateResponses = {
+  /**
+   * OK
+   */
+  200: AccountResponse;
+};
+
+export type AccountUpdateResponse = AccountUpdateResponses[keyof AccountUpdateResponses];

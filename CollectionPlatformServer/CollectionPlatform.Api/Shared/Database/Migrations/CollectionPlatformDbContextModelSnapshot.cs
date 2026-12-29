@@ -22,6 +22,58 @@ namespace CollectionPlatform.Api.Shared.Database.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("CollectionPlatform.Api.Shared.Domain.Entities.Tenant", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.HasIndex("OwnerId");
+
+                    b.ToTable("Tenants", (string)null);
+                });
+
+            modelBuilder.Entity("CollectionPlatform.Api.Shared.Domain.Entities.TenantMembership", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("UserId", "TenantId");
+
+                    b.HasIndex("TenantId")
+                        .IsUnique()
+                        .HasFilter("[Role] = 1");
+
+                    b.ToTable("TenantMemberships", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_TenantMemberships_Role", "[Role] <> 0");
+
+                            t.HasCheckConstraint("CK_TenantMemberships_Status", "[Status] <> 0");
+                        });
+                });
+
             modelBuilder.Entity("CollectionPlatform.Api.Shared.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -41,6 +93,14 @@ namespace CollectionPlatform.Api.Shared.Database.Migrations
 
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
+
+                    b.Property<string>("FirstName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("LastName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
@@ -152,6 +212,36 @@ namespace CollectionPlatform.Api.Shared.Database.Migrations
                     b.ToTable("UserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("CollectionPlatform.Api.Shared.Domain.Entities.Tenant", b =>
+                {
+                    b.HasOne("CollectionPlatform.Api.Shared.Domain.Entities.User", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("CollectionPlatform.Api.Shared.Domain.Entities.TenantMembership", b =>
+                {
+                    b.HasOne("CollectionPlatform.Api.Shared.Domain.Entities.Tenant", "Tenant")
+                        .WithMany("Members")
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CollectionPlatform.Api.Shared.Domain.Entities.User", "User")
+                        .WithMany("Memberships")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Tenant");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
                 {
                     b.HasOne("CollectionPlatform.Api.Shared.Domain.Entities.User", null)
@@ -177,6 +267,16 @@ namespace CollectionPlatform.Api.Shared.Database.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("CollectionPlatform.Api.Shared.Domain.Entities.Tenant", b =>
+                {
+                    b.Navigation("Members");
+                });
+
+            modelBuilder.Entity("CollectionPlatform.Api.Shared.Domain.Entities.User", b =>
+                {
+                    b.Navigation("Memberships");
                 });
 #pragma warning restore 612, 618
         }

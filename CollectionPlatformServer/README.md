@@ -99,6 +99,40 @@ Forgot password returns `204 No Content` for both known and unknown emails.
 
 In Development, password-reset and welcome mail are sent through MailKit to smtp4dev on `localhost:25`. Reset links use `http://localhost:4200/reset-password?email=...&token=...`. If smtp4dev is unavailable, registration and forgot-password still succeed and the API logs the send failure.
 
+## Account
+
+All account endpoints require a bearer access token.
+
+| Method | Route | Description |
+| --- | --- | --- |
+| GET | `/api/account` | Return the signed-in user's email, optional names, and whether a password is set |
+| PUT | `/api/account` | Update optional first and last name. Blank values are stored as null |
+| POST | `/api/account/password` | Change the password, or set the first password for a Google-only account, then return a new token pair |
+| POST | `/api/account/email` | Start an email change and send a confirmation token to the new address |
+| POST | `/api/account/email/confirm` | Confirm the new email and return a new token pair |
+| GET | `/api/account/invitations` | List pending tenant invitations for the signed-in user |
+
+Password accounts must send `currentPassword` when changing password or requesting an email change. Google-only accounts can omit it. Email change keeps the current email until confirmation.
+
+## Tenants
+
+All tenant endpoints require a bearer access token. Tenant names are unique. Callers who are not active members receive `404` for tenant resources. Active members without the required role receive `403`.
+
+| Method | Route | Description |
+| --- | --- | --- |
+| POST | `/api/tenants` | Create a tenant and an active owner membership |
+| GET | `/api/tenants` | List tenants where the caller is an active member |
+| GET | `/api/tenants/{tenantId}` | Get tenant details and the caller's role |
+| PUT | `/api/tenants/{tenantId}` | Rename a tenant. Owner or Admin |
+| DELETE | `/api/tenants/{tenantId}` | Delete a tenant. Owner only |
+| POST | `/api/tenants/{tenantId}/memberships` | Invite an existing user as Admin or Member |
+| POST | `/api/tenants/{tenantId}/memberships/respond` | Accept or decline a pending invitation |
+| GET | `/api/tenants/{tenantId}/memberships?status=` | List memberships. Defaults to `Active`. Other statuses require Owner or Admin |
+| PUT | `/api/tenants/{tenantId}/memberships/{userId}/role` | Change an active member role to Admin or Member |
+| DELETE | `/api/tenants/{tenantId}/memberships/{userId}` | Remove a member, or leave when `userId` is the caller |
+
+The owner cannot leave or be removed until ownership transfer exists. Declined or removed memberships can be reopened by a later invite.
+
 ## Feature changelog
 
 Update this README after each implemented server feature.
@@ -128,3 +162,13 @@ Update this README after each implemented server feature.
 - Error messages extracted to slice and shared constants
 - OpenAPI generation skips database, Identity stores, and JWT signing setup
 - EF tools use the API startup project; Package Manager Console uses `Microsoft.EntityFrameworkCore.Tools`
+
+### Account and tenants
+
+- Optional `FirstName` and `LastName` on `Users`
+- Tenant and tenant membership tables with owner, status, and role
+- Account get/update, password change, email change request/confirm, and invitation inbox
+- Tenant create, list, get, update, and delete
+- Membership invite, respond, list, role update, and remove/leave
+- `403 Forbidden` result mapping for authenticated permission failures
+- Integration tests for account, tenant, and membership flows

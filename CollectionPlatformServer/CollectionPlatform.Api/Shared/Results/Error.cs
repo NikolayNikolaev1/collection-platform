@@ -10,6 +10,7 @@ public sealed record Error(
     {
         ErrorType.Validation => ErrorMessages.ValidationTitle,
         ErrorType.Unauthorized => ErrorMessages.Unauthorized,
+        ErrorType.Forbidden => ErrorMessages.Forbidden,
         ErrorType.Conflict => ErrorMessages.ConflictTitle,
         ErrorType.NotFound => ErrorMessages.NotFoundTitle,
         _ => ErrorMessages.FailureTitle
@@ -23,6 +24,9 @@ public sealed record Error(
 
     public static Error Unauthorized(string message = ErrorMessages.Unauthorized) =>
         new("unauthorized", message, ErrorType.Unauthorized);
+
+    public static Error Forbidden(string message = ErrorMessages.Forbidden) =>
+        new("forbidden", message, ErrorType.Forbidden);
 
     public static Error Conflict(string message) =>
         new("conflict", message, ErrorType.Conflict);

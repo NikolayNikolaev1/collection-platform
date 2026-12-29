@@ -1,6 +1,6 @@
 namespace CollectionPlatform.Api.Shared.Results;
 
-using Shared.Auth;
+using Auth;
 
 internal static class EndpointResults
 {
@@ -14,6 +14,14 @@ internal static class EndpointResults
         if (errors is not null) return TypedResults.ValidationProblem(errors);
 
         var result = await handle(request, cancellationToken);
+        return result.IsSuccess ? TypedResults.Ok(result.Value) : result.ToHttpResult();
+    }
+
+    public static async Task<IResult> OkOrError<TResponse>(
+        Func<CancellationToken, Task<Result<TResponse>>> handle,
+        CancellationToken cancellationToken)
+    {
+        var result = await handle(cancellationToken);
         return result.IsSuccess ? TypedResults.Ok(result.Value) : result.ToHttpResult();
     }
 
